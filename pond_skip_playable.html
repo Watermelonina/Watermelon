@@ -1,0 +1,347 @@
+# 🎮 Play Store Dev Oyunlarının Derin Analizi & 10 Orijinal 2D Oyun Fikri
+
+**Tarih:** 12 Temmuz 2026
+
+---
+
+## 📊 BÖLÜM 1: ANALİZ EDİLEN SÜPER-HIT OYUNLAR VE MEKANİKLERİ
+
+### 1. Block Blast! (500M+ indirme, 2025'in en çok indirileni)
+- **Mekanizma:** 8×8 ızgara, alttan gelen 3 blok şeklini sürükle-bırak. Satır/sütun tamamlayınca patlar.
+- **Süre:** Tur başına ~90 saniye
+- **Neden Tutuyor:** 
+  - Sıfır öğrenme eğrisi (reklamda 3 saniyede anlarsın)
+  - Değişken oranlı pekiştirme (hangi blok gelecek? combo olacak mı?)
+  - Akış (flow) durumu — zaman kavramı kayboluyor
+  - Tetris nostaljisi + modern dokunuş
+  - Stres yok — ceza yok, sadece oyun biter
+
+### 2. Subway Surfers (1.3B+ indirme)
+- **Mekanizma:** Sonsuz koşu (endless runner), 3 şeritte kaydırarak engellerden kaç.
+- **Neden Tutuyor:**
+  - Tek parmakla oynanabilir
+  - Sürekli güncelleme (şehir turları)
+  - Günlük ödül takvimi
+  - "Bir daha dene" döngüsü — ölüm anında hemen restart
+  - Toplama içgüdüsü (coin, power-up, karakter)
+
+### 3. Candy Crush Saga (1B+ indirme)
+- **Mekanizma:** Match-3 bulmaca
+- **Neden Tutuyor:**
+  - "Kolay öğren, zor ustalaş" formülünün kutsal kitabı
+  - Binlerce seviye → bitmeyen içerik hissi
+  - Boosters → zor anlarda yardım → minnettarlık hissi
+  - Sosyal lider tablosu → arkadaş rekabeti
+
+### 4. Hole.io (100M+ indirme)
+- **Mekanizma:** 2 dakikada şehirdeki her şeyi yutan kara delik. Büyüdükçe daha büyük şeyleri yutarsın.
+- **Neden Tutuyor:**
+  - Fizik tatmini — nesnelerin deliğe düşüşü aşırı tatmin edici
+  - Büyüme görselliği — küçükten devasaya dönüşüm
+  - Kısa maç süresi (2 dk)
+  - "Bir tane daha" hissi — her seferinde daha iyisini yapma arzusu
+
+### 5. Coin Master (1B+ indirme)
+- **Mekanizma:** Slot makinesi çevir → coin kazan → köyünü inşa et → arkadaşının köyüne saldır/yağmala
+- **Neden Tutuyor:**
+  - Slot makinesi = kumar psikolojisinin en saf hali
+  - Değişken ödül (variable reward) — HER spin sürpriz
+  - Sosyal intikam döngüsü — "saldırdı, intikam alayım"
+  - Kalkan mekaniği → loss aversion (kaybetme korkusu)
+  - 50 dakikada 5 spin → "az sonra döneyim" habit loop'u
+
+### 6. Helix Jump / Stack Ball (100M+ toplam)
+- **Mekanizma:** Dönen sarmal kulede topu aşağı indir. Yanlış renge değme.
+- **Neden Tutuyor:**
+  - Tek dokunuş — dünyanın en basit kontrolü
+  - Topun kırılma animasyonu → ASMR seviyesinde tatmin
+  - Her seviye yeni bir prosedürel düzen → bilinmezlik
+  - "Neredeyse başardım" (near-miss) etkisi
+
+### 7. Going Balls (100M+ indirme)
+- **Mekanizma:** Topu platformda yuvarla, engellerden kaç, bitişe ulaş.
+- **Neden Tutuyor:**
+  - Hız heyecanı + refleks testi
+  - Her seviye farklı parkur → monotonluk yok
+  - Beceri ilerlemesi gözle görülür
+
+### 8. My Talking Tom 2 (1B+ indirme)
+- **Mekanizma:** Sanal evcil hayvan — besle, oyna, temizle, giydir + minioyunlar
+- **Neden Tutuyor:**
+  - Duygusal bağ — Tom seni taklit ediyor!
+  - Bakım sorumluluğu → "Tom'u aç bırakamam" hissi
+  - Koleksiyon ve kişiselleştirme
+  - Çocuklar için "ilk oyun" — ebeveyn onayı
+
+### 9. Pizza Ready! (100M+ indirme, 2025 çıkışlı)
+- **Mekanizma:** Idle pizzacı yönetimi — müşteri gelir, pizza yap, servis et, yükselt.
+- **Neden Tutuyor:**
+  - Idle progression — sen yokken de ilerleme hissi
+  - Minik yönetim kararları → sahiplenme
+  - "Bir sonraki upgrade" hedefi → sürekli oynama sebebi
+
+### 10. 8 Ball Pool (500M+ indirme)
+- **Mekanizma:** Klasik bilardo
+- **Neden Tutuyor:**
+  - Gerçek dünyadan tanıdık → sıfır açıklama
+  - Rekabet + turnuvalar
+  - "Bir maç daha" — 3 dakikalık döngü
+
+---
+
+## 🧠 BÖLÜM 2: DERİN PSİKOLOJİK ANALİZ — OYUNCUYU KİLİTLEYEN 12 TEMEL FAKTÖR
+
+### 🔴 FAKTÖR 1: Değişken Oranlı Pekiştirme (Variable Ratio Reinforcement)
+**En güçlü bağımlılık mekanizması.** Slot makinesiyle aynı prensip. Oyuncu her eylemde ne alacağını BİLMEZ. Bazen blok patlar combo olur, bazen olmaz. Bu belirsizlik dopamin salgılatır. Block Blast, Coin Master, Candy Crush — hepsi bunu kullanır.
+
+### 🔴 FAKTÖR 2: Anlık Duyusal Ödül (Immediate Sensory Feedback)
+Her başarılı eylemde: ses efekti + görsel patlama + titreşim. Beynin ödül merkezi tetiklenir. Block Blast'taki blok patlaması, Candy Crush'taki "Delicious!", Helix Jump'taki top kırılması. **Anlık, gecikmesiz, abartılı.**
+
+### 🔴 FAKTÖR 3: "Neredeyse Başardım" (Near-Miss Effect)
+Ölüm anında "ah be, az kalsın!" hissi. Bu hayal kırıklığı DEĞİL, tam tersi — "bir daha denersem yapabilirim" motivasyonu yaratır. Subway Surfers'ta trenin önünde ölmek, Helix Jump'ta son anda yanlış renge değmek.
+
+### 🔴 FAKTÖR 4: Akış Durumu (Flow State)
+Csikszentmihalyi'nin teorisi: beceri seviyen ile zorluk tam dengedeyken zaman kavramı kaybolur. Block Blast 90 saniyede bir tur — ama 20 tur üst üste oynarsın. Çünkü zorluk hep "tam kıvamında"dır.
+
+### 🔴 FAKTÖR 5: Sıfır Bilişsel Yük (Zero Cognitive Load)
+**En kritik faktör.** Oyunu anlamak için tutorial izlemek yok. Reklamda 3 saniye gameplay = oyunun bütün mantığı anlaşılır. Bunu sağlayan:
+- Tek kontrol (tap, swipe, drag)
+- Evrensel kavramlar (yemek, hayvan, top, delik, blok)
+- Anında sonuç (eylem → tepki zinciri 0.5 saniye)
+
+### 🔴 FAKTÖR 6: Kısa Seans + Kolay Tekrar (Micro-Session Loop)
+Tur başına 1-3 dakika. "Bir tur daha" demek için ideal. Otobüste, tuvalette, reklam arasında. Bu, oyunu günlük rutine yerleştirir. 20 tur = 1 saat eder, ama hissettirmez.
+
+### 🔴 FAKTÖR 7: İlerleme Görünürlüğü (Visible Progression)
+İnsan beyni ilerlemeyi GÖRMEK ister. Seviye numarası, XP barı, köyün büyümesi, koleksiyon tamamlanması, skor artışı. Coin Master'da köyün fiziksel olarak büyümesi, Pizza Ready'de restoranın gelişmesi. "Emeğimin karşılığını görüyorum."
+
+### 🔴 FAKTÖR 8: Kaybetme Korkusu (Loss Aversion)
+Kazanmaktan çok, kaybetmekten korkarız. Coin Master'da kalkanın bitmesi = köyünün yağmalanması. My Talking Tom'da Tom'un aç kalması. Bu korku, oyuna dönme sebebidir.
+
+### 🔴 FAKTÖR 9: Sosyal Karşılaştırma ve Rekabet
+Lider tablosu, arkadaş skorları, saldırı/yağma sistemi. İnsan sosyal bir varlık. "Arkadaşım benden iyi mi? Asla!" — bu duygu retention'ı patlatır.
+
+### 🔴 FAKTÖR 10: Alışkanlık Döngüsü (Habit Loop)
+Trigger (bildirim/zaman) → Action (aç-oyna) → Reward (ödül) → Investment (bir şey biriktir). Her gün aynı saatte "günlük ödülü alayım" diye açılan oyunlar — alışkanlık oluşur.
+
+### 🔴 FAKTÖR 11: Koleksiyon ve Tamamlama İçgüdüsü
+İnsan beyni eksik parçayı tamamlamak ister. Zeigarnik etkisi. Açılmamış karakter, toplanmamış eşya, 3 yıldızdan 2'si alınmış seviye. Bu eksiklik rahatsız eder ve oyuna çeker.
+
+### 🔴 FAKTÖR 12: Tatmin Edici Fizik/Mekanik (Satisfying Physics)
+Hole.io'da nesnelerin deliğe düşüşü, Stack Ball'da topun blokları parçalaması, Block Blast'ta tüm satırın tek seferde patlaması. Bunlar **ASMR-vari** fiziksel tatmin sağlar. Neredeyse "dijital stres topu" görevi görür.
+
+---
+
+## 📐 BÖLÜM 3: BAŞARILI OYUNUN MATEMATİKSEL FORMÜLÜ
+
+```
+BAŞARILI HIT OYUN = 
+    (Evrensel Kavram × Sıfır Öğrenme) 
+    + Tek Kontrol 
+    + Değişken Ödül 
+    + Anlık Tatmin 
+    + Kısa Seans 
+    + Görünür İlerleme 
+    + Near-Miss Döngüsü
+    + Sosyal Tetikleyici (opsiyonel)
+```
+
+- **D1 retention > %35**
+- **D7 retention > %15-20**
+- **Seans süresi:** 1-3 dakika
+- **Kontrol:** 1 parmak
+- **CPI hedefi:** Düşük-orta (herkese hitap eden kreatif)
+
+---
+
+## 🎯 BÖLÜM 4: 10 ADET 2D OYUN FİKRİ
+
+Her fikir yukarıdaki 12 faktörü maksimum düzeyde içerecek şekilde tasarlanmıştır.
+
+---
+
+### 🎯 FİKİR 1: "DROP ZONE" (Düşürme & Sıralama)
+
+**Konsept:** Ekranın üstünden rastgele şekilli renkli nesneler (top, küp, yıldız) düşüyor. Altta aynı renkteki kovayı (3-5 kova) kaydırarak doğru nesnenin altına getiriyorsun. Yanlış kovaya düşerse oyun biter. Doğru kovaya art arda düşürdükçe combo çarpanı artar.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Parmağını kaydır (kova hareket eder)
+- ✅ **3 saniyede anlaşılır:** Renk eşleştirme, bebeklerin bile bildiği kavram
+- ✅ **Değişken ödül:** Hangi nesne düşecek belli değil, combo'lar sürpriz
+- ✅ **Near-miss:** Son anda doğru kova yetişmezse ölüm
+- ✅ **Anlık tatmin:** Doğru kovaya düşen nesnenin su sıçraması efekti
+- ✅ **Kısa seans:** 30-90 saniye
+- ✅ **Görünür ilerleme:** Skor + combo sayacı ekranda büyür
+- 🔶 **Sosyal:** Lider tablosu
+
+---
+
+### 🎯 FİKİR 2: "SLICE RUSH" (Zamanlı Kesme)
+
+**Konsept:** Ekranda sürekli yukarı fırlayan meyveler, sebzeler, pizzalar, pastalar var. AMA sadece belirli bir türü (örn: sadece kırmızı meyveler) kesmen gerekiyor. Her 15 saniyede hedef tür değişiyor. Yanlış kesersen can kaybedersin. Doğru kesersen combo birikir. Arada "ALTIN" özel nesne çıkar, onu kesersen 3x puan.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Swipe (kaydırma)
+- ✅ **Fruit Ninja + kategorizasyon:** Tanıdık ama taze
+- ✅ **Değişken hedef:** 15 saniyede bir "şimdi ne kesiyordum?" adrenalini
+- ✅ **Akış durumu:** Sürekli akan nesneler, durmak yok
+- ✅ **Anlık tatmin:** Kesilen meyvenin suyunun fışkırması, ekran titreşimi
+- 🔶 **Progression:** Açılan yeni bıçak tipleri, efektler
+
+---
+
+### 🎯 FİKİR 3: "FILL IT!" (Doldurma & Taşırma)
+
+**Konsept:** Ekranda boş bir kap (kavanoz, havuz, kumbara) var. Üstten musluktan/sürahiden sıvı (su, boya, altın) akıyor. Parmağını basılı tutarak sıvı akışını kontrol ediyorsun. Tam çizgiye kadar doldurman lazım — az doldurursan puan düşük, TAŞIRIRSAN oyun biter. Her seviye farklı kap şekli (dar, geniş, tümsekli). Arada sıvıya karışan balıklar/boncuklar bonus puan.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Basılı tut
+- ✅ **Evrensel kavram:** Doldurmak — herkesin çocukluğundan bildiği eylem
+- ✅ **Near-miss:** Tam çizgide durdurmak. "Az kalsın taşacaktı!"
+- ✅ **Tatmin edici fizik:** Sıvının kapta yükselmesi ASMR seviyesinde
+- ✅ **Kısa seans:** Kap başına 15-30 saniye
+- ✅ **Değişkenlik:** Her seviyede farklı kap şekli (prosedürel)
+- 🔶 **Koleksiyon:** Doldurdukça açılan yeni sıvı türleri (lav, parıltı, gökkuşağı)
+
+---
+
+### 🎯 FİKİR 4: "MERGE TOWER" (Birleştir & Yükselt)
+
+**Konsept:** Alt alta 5 sıra halinde dizilmiş aynı türden 2 nesneyi birleştirerek bir üst seviye nesne elde ediyorsun. Amaç: en üst seviyeye ulaşmak. Ancak her birleştirmede yeni rastgele nesneler ekleniyor ve alan daralıyor. Alan tamamen dolarsa oyun biter. 2048'in dikey, daha hızlı ve daha renkli versiyonu.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Drag & drop
+- ✅ **2048 mirası:** Milyonların bildiği mekanik
+- ✅ **Değişken ödül:** Birleşince ne çıkacak? Bir üst seviye!
+- ✅ **Görünür ilerleme:** Kule yükseldikçe gözünün önünde büyür
+- ✅ **Strateji derinliği:** Nereye yerleştireceğine karar vermek
+- ✅ **Alan baskısı:** Daralma hissi → heyecan
+- 🔶 **Koleksiyon:** Farklı temalar (hayvanlar, yiyecekler, uzay)
+
+---
+
+### 🎯 FİKİR 5: "BOUNCE GUARDIAN" (Sektirme & Koruma)
+
+**Konsept:** Ekranın altında yatay hareket eden bir paddle (raf) var. Üstten sürekli toplar düşüyor. AMA bu klasik breakout değil: Topları sektirip ekranın üst kısmındaki hedeflere (yıldızlar, meyveler) ulaştırmaya çalışıyorsun. Yanlışlıkla topu kaçırırsan alttaki "yasak bölge"ye düşer ve puan kaybedersin. Aynı anda 3-5 top havada olabilir.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Paddle'ı kaydır
+- ✅ **Breakout/Arkanoid nostaljisi:** Herkes bilir
+- ✅ **Çoklu top kaosu:** Beyin dopamin bombardımanına tutulur
+- ✅ **Near-miss:** Topun paddle'ın ucundan kurtulması
+- ✅ **Anlık tatmin:** Topun hedefe çarpıp patlaması
+- ✅ **Kısa seans:** 60 saniyede kaos
+- 🔶 **Progression:** Açılan yeni paddle'lar, efektler, top türleri
+
+---
+
+### 🎯 FİKİR 6: "SORT IT!" (Sıralama & Kaos Yönetimi)
+
+**Konsept:** Ekranda karışık renkli toplar/sıvılar olan şişeler var. Bir şişedeki en üstteki rengi alıp başka şişeye aktarabiliyorsun. Amaç: her şişede tek renk olana kadar sıralamak. AMA fark şu: **süre sınırı var ve yanlış aktarımlar seni cezalandırıyor.** Su Sort Puzzle'ın rekabetçi, hızlı versiyonu.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Dokun ve sürükle
+- ✅ **Su Sort Puzzle fenomeni:** Zaten viral olmuş bir mekanik
+- ✅ **Süre baskısı:** "Acele et!" adrenalini
+- ✅ **Zeigarnik etkisi:** Tamamlanmamış şişe = rahatsızlık = oyuna devam
+- ✅ **Anlık tatmin:** Şişe tamamlanınca renk patlaması
+- 🔶 **Seviye sistemi:** Giderek artan şişe ve renk sayısı
+
+---
+
+### 🎯 FİKİR 7: "RING CUTTER" (Halka Kesme)
+
+**Konsept:** Ekranda dönen renkli bir halka var. Halkanın belirli bir kısmı "kesilebilir" renkte, kalanı "yasak". Doğru zamanda dokunarak halkayı kesiyorsun. Her başarılı kesimde halka küçülür ve hızlanır. Yanlış yerde kesersen veya ıskalarsan oyun biter. Art arda kesimler combo getirir.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Dokun (tap)
+- ✅ **Zamanlama oyunlarının saf hali:** AA, Flappy Bird DNA'sı
+- ✅ **Near-miss:** Milisaniyeyle kaçırma
+- ✅ **Görsel şölen:** Halkanın parçalanma animasyonu
+- ✅ **Değişken zorluk:** Halka hızlandıkça ve küçüldükçe zorlaşır
+- ✅ **3 saniyede anlaşılır:** Reklamda göster = oyuncu hazır
+- 🔶 **Koleksiyon:** Farklı halka türleri, kesici efektler
+
+---
+
+### 🎯 FİKİR 8: "PAPER PLANE" (Kağıt Uçak Yolculuğu)
+
+**Konsept:** Bir kağıt uçak sürekli ileri uçuyor. Parmağını basılı tutarak yükseliyor, bırakarak alçalıyor. Engeller (binalar, ağaçlar, bulutlar) arasından geçmeye çalışıyorsun. AMA fark: havada **yıldız zincirleri** var, onların içinden geçersen combo. Ayrıca rüzgar yönü değişiyor (görsel ipucuyla).
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Basılı tut (en basit kontrol)
+- ✅ **Flappy Bird mirası:** Ama sinir bozucu DEĞIL
+- ✅ **Rüzgar mekaniği:** Tanıdık formüle TAZE dokunuş
+- ✅ **Near-miss:** Binanın kenarından sıyırma
+- ✅ **Tatmin edici fizik:** Kağıt uçağın süzülüşü
+- ✅ **Kısa seans:** 30-120 saniye
+- 🔶 **Koleksiyon:** Farklı kağıt uçak tasarımları
+
+---
+
+### 🎯 FİKİR 9: "SAND SCULPT" (Kum Oyma)
+
+**Konsept:** Ekranda üstten aşağı kayan bir kum bloğu var. Parmağını kaydırarak kumdan şekiller oyuyorsun. Hedef: ekranın altındaki silüetle eşleşen şekli çıkarmak. Fazla oyarsan kum dağılır, az oyarsan silüete uymaz. Her seviye farklı silüet (kalp, yıldız, hayvan, bina).
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Swipe (oyma hareketi)
+- ✅ **ASMR potansiyeli:** Kumun oyuluş sesi + görüntüsü
+- ✅ **Evrensel kavram:** Kumda şekil çizmek — plaj anısı
+- ✅ **Silüet eşleştirme:** Tamamlama içgüdüsü
+- ✅ **Near-miss:** Silüetin sınırına yaklaşma
+- ✅ **Her seviye yeni şekil:** Merak unsuru
+- 🔶 **Progression:** Giderek karmaşıklaşan silüetler
+
+---
+
+### 🎯 FİKİR 10: "TRAFFIC TAP" (Trafik Yönetimi)
+
+**Konsept:** Yukarıdan aşağı bakan bir kavşak görüntüsü. Dört yönden arabalar geliyor. Her arabanın üstünde bir **renk** var. Kavşağın ortasındaki trafik ışığına dokunarak hangi rengin geçeceğini belirliyorsun. Aynı anda sadece 1 renk geçebilir. Yanlış renge yeşil yakarsan çarpışma. Araba sayısı arttıkça kaos artar.
+
+**Neden Tutar:**
+- ✅ **Tek kontrol:** Renk butonuna tap
+- ✅ **Gerçek dünya konsepti:** Trafik — herkes bilir
+- ✅ **Çoklu görev baskısı:** 4 yönden gelen arabalar → beyin yanar → flow state
+- ✅ **Değişken ödül:** Hangi yönden hangi renk araba gelecek?
+- ✅ **Near-miss:** Son anda kazayı önlemek
+- ✅ **Anlık tatmin:** Arabaların düzgünce geçişi
+- 🔶 **Progression:** Açılan yeni şehirler, araç tipleri
+
+---
+
+## 📋 BÖLÜM 5: ÖZET MATRİS — 10 FİKİR vs 12 BAŞARI FAKTÖRÜ
+
+| Fikir | Sıfır Öğrenme | Değişken Ödül | Anlık Tatmin | Near-Miss | Flow State | Kısa Seans | Görünür İlerleme | Kaybetme Korkusu | Sosyal | Tek Kontrol | Koleksiyon | ASMR Fizik |
+|-------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **1. Drop Zone** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐ | ⭐⭐ |
+| **2. Slice Rush** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ |
+| **3. Fill It!** | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐ | ⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ |
+| **4. Merge Tower** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ |
+| **5. Bounce Guardian** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ |
+| **6. Sort It!** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐ | ⭐ | ⭐⭐⭐ | ⭐ | ⭐ |
+| **7. Ring Cutter** | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐ | ⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ |
+| **8. Paper Plane** | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐ | ⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ |
+| **9. Sand Sculpt** | ⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐ | ⭐ | ⭐⭐⭐ | ⭐ | ⭐⭐⭐ |
+| **10. Traffic Tap** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐ | ⭐ |
+
+---
+
+## 🏆 BÖLÜM 6: İLK PROTOTİP İÇİN EN GÜÇLÜ 3 ADAY
+
+### 🥇 **DROP ZONE** — Renk eşleştirme oyunlarının en saf hali. 0 saniyede anlaşılır, reklam kreatifi olarak mükemmel.
+
+### 🥈 **TRAFFIC TAP** — Gerçek dünya konsepti + kaos yönetimi + renk eşleştirme. Oynanış videosu viral olabilecek potansiyelde.
+
+### 🥉 **FILL IT!** — ASMR potansiyeli en yüksek oyun. Doldurma hissi evrensel olarak tatmin edici. TikTok/Reels için ideal içerik üretir.
+
+---
+
+## 📌 SON SÖZ
+
+Bu analiz ve fikirler, 2025-2026 mobile gaming trendlerini, psikolojik bağımlılık mekanizmalarını ve 1B+ indirme almış oyunların ortak DNA'sını çıkarmak üzere hazırlanmıştır. Tüm fikirler:
+
+- **2D** olarak geliştirilebilir
+- **Tek kontrole** indirgenmiştir
+- **3 saniyelik reklamla** anlaşılabilir
+- **Hybrid-casual** modele uygundur (basit çekirdek + progression meta katmanı)
+- **Düşük CPI / yüksek retention** hedeflidir

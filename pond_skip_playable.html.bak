@@ -1,0 +1,69 @@
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const W = Math.min(480, window.innerWidth);
+const H = Math.min(850, window.innerHeight);
+canvas.width = W; canvas.height = H;
+
+let state = 'start', score = 0, throwsLeft = 10, currentSkips = 0;
+let bestScore = parseInt(localStorage.getItem('pondSkipBest') || '0');
+const WATER_Y = H * 0.52;
+const padX = W / 2, padY = H * 0.88;
+let stoneX = padX, stoneY = padY - 20, stoneVX = 0, stoneVY = 0, stoneLaunched = false, stoneSinking = false;
+let isPulling = false, pullStartX = 0, pullStartY = 0, pullX = 0, pullY = 0, aimAngle = 40, aimPower = 0;
+let ripples = [], splashes = [], trailPoints = [];
+let lilypads = [];
+function spawnLilypads() { lilypads = []; for (let i = 0; i < 6; i++) { lilypads.push({ x: W * 0.08 + Math.random() * W * 0.84, y: WATER_Y + 8 + Math.random() * 30, r: 16 + Math.random() * 20, collected: false }); } }
+spawnLilypads();
+
+function drawSky() { let g = ctx.createLinearGradient(0, 0, 0, WATER_Y); g.addColorStop(0, '#7EC8E3'); g.addColorStop(1, '#C5E8F7'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, WATER_Y); }
+function drawWater() { let g = ctx.createLinearGradient(0, WATER_Y, 0, H); g.addColorStop(0, '#3498DB'); g.addColorStop(1, '#1A5276'); ctx.fillStyle = g; ctx.fillRect(0, WATER_Y, W, H - WATER_Y); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, WATER_Y); for (let x = 0; x < W; x += 2) { ctx.lineTo(x, WATER_Y + Math.sin(x * 0.05 + Date.now() * 0.003) * 4); } ctx.stroke(); }
+
+function drawLilypads() { lilypads.forEach(lp => { if (lp.collected) return; ctx.fillStyle = '#27AE60'; ctx.beginPath(); ctx.ellipse(lp.x, lp.y, lp.r, lp.r * 0.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#1E8449'; ctx.lineWidth = 2; ctx.stroke(); }); }
+
+function drawLaunchPad() { ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(padX, padY + 4, 50, 10, 0, 0, Math.PI * 2); ctx.fill(); let pg = ctx.createLinearGradient(padX - 50, padY, padX + 50, padY); pg.addColorStop(0, '#C49A6C'); pg.addColorStop(0.5, '#DEB887'); pg.addColorStop(1, '#A0764A'); ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(padX, padY, 50, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#8B6914'; ctx.lineWidth = 2; ctx.stroke(); }
+
+function drawStone(x, y, sx, sy) { ctx.save(); ctx.translate(x, y); ctx.scale(sx || 1, sy || 1); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(2, 3, 14, 8, 0, 0, Math.PI * 2); ctx.fill(); let sg = ctx.createRadialGradient(-4, -4, 2, 0, 0, 14); sg.addColorStop(0, '#BBBBBB'); sg.addColorStop(0.5, '#888888'); sg.addColorStop(1, '#444444'); ctx.fillStyle = sg; ctx.beginPath(); ctx.ellipse(0, 0, 14, 10, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#333'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.arc(-5, -5, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+function drawAimLine() { if (!isPulling) return; let dx = pullX - pullStartX, dy = pullY - pullStartY; let dist = Math.sqrt(dx * dx + dy * dy); if (dist < 5) return; let power = Math.min(dist / 80, 1); let angle = Math.min(Math.max(Math.atan2(-dy, Math.abs(dx) || 1) * (180 / Math.PI), 15), 75); let rad = angle * Math.PI / 180; let force = power * 18; let vx = Math.cos(rad) * force, vy = Math.sin(rad) * force; ctx.fillStyle = 'rgba(255,255,255,0.6)'; for (let i = 5; i < 80; i += 5) { let t = i * 0.04; let tx = stoneX + vx * t; let ty = stoneY - vy * t + 0.5 * 9.8 * t * t * 50; if (ty > WATER_Y - 5) break; ctx.beginPath(); ctx.arc(tx, ty, 2 + i / 40, 0, Math.PI * 2); ctx.fill(); } }
+
+function drawUI() { ctx.fillStyle = 'white'; ctx.textAlign = 'left'; ctx.font = 'bold 28px Arial'; ctx.fillText('Score: ' + score, 20, 45); ctx.textAlign = 'right'; ctx.font = '24px Arial'; ctx.fillText('Skipped: ' + currentSkips, W - 20, 45); ctx.textAlign = 'center'; ctx.font = '20px Arial'; ctx.fillText('Throw: ' + throwsLeft + '/10', W / 2, 40); }
+
+function drawStartScreen() { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = 'white'; ctx.font = 'bold 52px Arial'; ctx.fillText('POND SKIP', W / 2, H * 0.3); ctx.font = '20px Arial'; ctx.fillStyle = '#AED6F1'; ctx.fillText('Pull back, skip across the water!', W / 2, H * 0.38); let bx = W / 2 - 90, by = H * 0.48; ctx.fillStyle = '#27AE60'; ctx.beginPath(); ctx.rect(bx, by, 180, 60); ctx.fill(); ctx.fillStyle = 'white'; ctx.font = 'bold 30px Arial'; ctx.fillText('PLAY', W / 2, by + 42); }
+
+function drawGameOverScreen() { ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = 'white'; ctx.font = 'bold 48px Arial'; ctx.fillText('GAME OVER!', W / 2, H * 0.3); ctx.fillStyle = '#FFD700'; ctx.font = 'bold 40px Arial'; ctx.fillText('Score: ' + score, W / 2, H * 0.4); ctx.fillStyle = '#AAAAAA'; ctx.font = '24px Arial'; ctx.fillText('Best: ' + bestScore, W / 2, H * 0.47); let bx = W / 2 - 100, by = H * 0.55; ctx.fillStyle = '#3498DB'; ctx.beginPath(); ctx.rect(bx, by, 200, 55); ctx.fill(); ctx.fillStyle = 'white'; ctx.font = 'bold 28px Arial'; ctx.fillText('RESTART', W / 2, by + 38); }
+
+function updateStone(dt) { if (!stoneLaunched || stoneSinking) return; stoneVY += 450 * dt; stoneX += stoneVX * dt; stoneY += stoneVY * dt; trailPoints.push({ x: stoneX, y: stoneY, time: Date.now() }); if (trailPoints.length > 30) trailPoints.shift(); if (stoneY >= WATER_Y && stoneVY > 0) { if (Math.abs(stoneVX) > 30 && currentSkips < 5) { currentSkips++; stoneVY = -220 - currentSkips * 30; stoneVX *= 0.7; stoneY = WATER_Y; ripples.push({ x: stoneX, y: WATER_Y, time: Date.now() }); score += 100 + (currentSkips - 1) * 50 + (currentSkips > 1 ? currentSkips * 25 : 0); } else { sinkStone(); } } if (stoneY > H + 50 || stoneX < -50 || stoneX > W + 50) { if (!stoneSinking) sinkStone(); } }
+
+function sinkStone() { stoneSinking = true; stoneLaunched = false; splashes.push({ x: stoneX, y: WATER_Y, time: Date.now(), drops: Array.from({ length: 12 }, () => ({ angle: Math.random() * Math.PI * 2, size: 2 + Math.random() * 4 })) }); score += Math.floor(Math.abs(stoneX - padX) * 0.5); throwsLeft--; currentSkips = 0; if (throwsLeft <= 0) { setTimeout(() => { if (score > bestScore) { bestScore = score; localStorage.setItem('pondSkipBest', bestScore); } state = 'gameover'; }, 1500); } setTimeout(respawnStone, 1800); }
+
+function respawnStone() { if (throwsLeft <= 0) return; stoneX = padX; stoneY = padY - 20; stoneVX = 0; stoneVY = 0; stoneLaunched = false; stoneSinking = false; currentSkips = 0; isPulling = false; state = 'aiming'; }
+
+function getPos(e) { let r = canvas.getBoundingClientRect(); let sx = W / r.width, sy = H / r.height; if (e.touches) { return { x: (e.touches[0].clientX - r.left) * sx, y: (e.touches[0].clientY - r.top) * sy }; } return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy }; }
+
+function handleDown(e) { e.preventDefault(); let p = getPos(e); if (state === 'start') { if (p.x > W / 2 - 90 && p.x < W / 2 + 90 && p.y > H * 0.48 && p.y < H * 0.48 + 60) { startGame(); return; } } if (state === 'gameover') { if (p.x > W / 2 - 100 && p.x < W / 2 + 100 && p.y > H * 0.55 && p.y < H * 0.55 + 55) { restartGame(); return; } } if (state === 'aiming' && !stoneLaunched && !stoneSinking) { isPulling = true; pullStartX = p.x; pullStartY = p.y; pullX = p.x; pullY = p.y; } }
+
+function handleMove(e) { e.preventDefault(); if (!isPulling) return; let p = getPos(e); pullX = p.x; pullY = p.y; let dx = pullX - pullStartX, dy = pullY - pullStartY; aimPower = Math.min(Math.sqrt(dx * dx + dy * dy) / 80, 1); aimAngle = Math.min(Math.max(Math.atan2(-dy, Math.abs(dx) || 1) * (180 / Math.PI), 15), 75); }
+
+function handleUp(e) { e.preventDefault(); if (!isPulling) return; isPulling = false; if (aimPower < 0.04) return; let rad = aimAngle * Math.PI / 180; let force = aimPower * 18; stoneVX = Math.cos(rad) * force; stoneVY = -Math.sin(rad) * force; stoneLaunched = true; aimPower = 0; }
+
+canvas.addEventListener('mousedown', handleDown); canvas.addEventListener('mousemove', handleMove); canvas.addEventListener('mouseup', handleUp);
+canvas.addEventListener('touchstart', handleDown, { passive: false }); canvas.addEventListener('touchmove', handleMove, { passive: false }); canvas.addEventListener('touchend', handleUp);
+
+function startGame() { score = 0; throwsLeft = 10; currentSkips = 0; stoneLaunched = false; stoneSinking = false; stoneX = padX; stoneY = padY - 20; stoneVX = 0; stoneVY = 0; ripples = []; splashes = []; trailPoints = []; spawnLilypads(); state = 'aiming'; }
+function restartGame() { startGame(); }
+
+let lastTime = Date.now();
+(function gameLoop() {
+    let now = Date.now(), dt = Math.min((now - lastTime) / 1000, 0.1); lastTime = now;
+    ctx.clearRect(0, 0, W, H);
+    drawSky(); drawWater(); drawLilypads();
+    if (!stoneSinking || stoneY < WATER_Y + 30) { let sx = 1, sy = 1; if (isPulling && !stoneLaunched) { sy = 1 + aimPower * 0.3; sx = 1 - aimPower * 0.25; let rad = aimAngle * Math.PI / 180; stoneX = padX - Math.cos(rad) * aimPower * 20; stoneY = padY - 20 - Math.sin(rad) * aimPower * 12; } drawStone(stoneX, stoneY, sx, sy); }
+    drawAimLine(); drawLaunchPad();
+    if (stoneLaunched && !stoneSinking) { trailPoints.forEach(t => { let age = (Date.now() - t.time) / 1000; if (age < 0.3) { ctx.fillStyle = 'rgba(255,255,255,' + (0.3 - age) + ')'; ctx.beginPath(); ctx.arc(t.x, t.y, 3 - age * 8, 0, Math.PI * 2); ctx.fill(); } }); }
+    if (stoneLaunched && !stoneSinking) { lilypads.forEach(lp => { if (lp.collected) return; let dx = stoneX - lp.x, dy = stoneY - lp.y; if (Math.sqrt(dx * dx + dy * dy) < lp.r + 10) { lp.collected = true; score += 200; splashes.push({ x: lp.x, y: lp.y, time: Date.now(), drops: Array.from({ length: 8 }, () => ({ angle: Math.random() * Math.PI * 2, size: 2 + Math.random() * 3 })) }); } }); }
+    if (stoneLaunched && !stoneSinking) updateStone(dt);
+    drawUI();
+    if (state === 'start') drawStartScreen();
+    if (state === 'gameover') drawGameOverScreen();
+    requestAnimationFrame(gameLoop);
+})();
